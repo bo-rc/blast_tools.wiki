@@ -12,7 +12,7 @@ algorithm to take this matrix as input.
 
 BLAST is heuristic.
 
-The threshold parameter:
+The threshold (*T*) parameter:
 * higher: faster but more probable to miss week similarities.
 
 ## Statistical Preliminaries
@@ -28,4 +28,34 @@ The normalized score S<sup>'</sup>= [(lambda * S) - ln(K)]/ln(2)
  * marginally significant E-value can be 0.05
  * a normalized score of 38 bits is necessary
 * this theory most likely is also valid for *gapped local alignments*.
+
+## Refinement of the basic algorithm
+The central idea of the BLAST algorithm is that a statistically
+significant alignment is likely to contain a high-scoring pair of
+aligned words. 
+
+*The algorithm*:
+* choose a sequence comparison matrix.
+* scan the database for *words* that score at least *T*
+ * typical word is length of 3 for proteins
+ * found aligned word pair is a *hit*
+* check whether each *hit* can be reported.
+ * by extending the *hit* in both directions and check the score.
+ * >90% utilization of BLAST's exe time.
+  * *optimization*: do extension only when two non-overlapping hits are within distance *A* on the same diagonal.
+
+### Iterative Application
+Database searches using position-specific score matrices, also
+called profiles or motifs, often are much better able to detect weak
+relationships.
+
+The construction of a position-specific score matrix is a
+multi-stage process, and at each stage a choice must be made
+among a number of alternative routes. 
+
+#### Score matrix architecture
+
+
+
+
 
