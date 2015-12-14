@@ -18,8 +18,8 @@ The threshold (*T*) parameter:
 ## Statistical Preliminaries
 ***High-scoring Segment Pairs*** (HSP): locally optimal alignments.
 
-The normalized score S<sup>'</sup>= [(lambda * S) - ln(K)]/ln(2)
-* *lambda* and *K* are calculable parameters.
+The normalized score S<sup>'</sup>= [(λ * S) - ln(K)]/ln(2)
+* *λ* and *K* are calculable parameters.
 * units in **bits**
 
 ***E value***: E = N/2<sup>S<sup>'</sup></sup>
@@ -88,5 +88,25 @@ PSI-BLAST on the 13th iteration, with an E-value of 0.002.
 
 * so, over 10 iterations??
 
+When a very large number of statistically significant
+alignments was found, BLAST would typically report only the top
+scoring 500. These alignments, however, might all involve one
+domain of the query that occurred frequently within the database.
+Interesting but weaker relationships to other regions of the query
+might simply be forced off the bottom of the list. 
+* limited the number of alignments reported that involve each
+region of the query.
+ * How??
 
+PSI-BLAST performs three distinct operations: it constructs a
+multiple alignment from BLAST output data; it processes this
+alignment into a position-specific score matrix; and it uses this
+matrix to search the database. 
+* A researcher may wish, however, to
+bypass the first two of these operations, and provide a score matrix
+as query directly to PSI-BLAST. 
+ * How to construct a score matrix?
 
+PSI-BLAST imposes strict scaling rules on the matrices it generates,
+permitting the use of precomputed λ<sub>g</sub> to assess significance. 
+* be careful when customize PSI-BLAST protocol: avoid invaliding PSI-BLAST's preconditions.
