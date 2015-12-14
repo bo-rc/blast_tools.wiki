@@ -110,3 +110,31 @@ as query directly to PSI-BLAST.
 PSI-BLAST imposes strict scaling rules on the matrices it generates,
 permitting the use of precomputed λ<sub>g</sub> to assess significance. 
 * be careful when customize PSI-BLAST protocol: avoid invaliding PSI-BLAST's preconditions.
+
+### Inner-loop iteration
+After the initial BLAST run, or a later PSI-BLAST iteration, 
+Rather than coalescing all the pairwise alignments that pass the
+threshold immediately into a multiple alignment, the most
+significant among them can be used to build an initial multiple
+alignment and associated position-specific score matrix, which
+can then be used to rescore and realign database sequences that
+received lower scores. 
+* Weaker pairwise alignments, that may be somewhat inaccurate, can be
+improved and perhaps extended before they are incorporated into
+the evolving multiple alignment.
+* Unrelated sequences that
+received chance high scores can have their scores downgraded by
+an improved matrix, and perhaps be rejected before they are
+included in the alignment. 
+* Related sequences that received
+relatively high alignment scores, but missed the threshold for
+inclusion, can have their scores increased, and perhaps be
+included in the multiple alignment.
+
+> Preliminary studies suggest this line of development
+to be a fruitful one.
+
+# Newer papers
+[BLAST+](https://www.ncbi.nlm.nih.gov/pubmed/20003500?dopt=Citation)
+
+[SRC](ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/)
