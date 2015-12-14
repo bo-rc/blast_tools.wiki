@@ -1,5 +1,5 @@
 Welcome to the blast_tools wiki!
-
+# [Glossary](http://www.ncbi.nlm.nih.gov/books/NBK62051/)
 # The PSIBLAST [paper](http://www.ncbi.nlm.nih.gov/pubmed/9254694)
 `PSI-BLAST`: Position-Specific Iterated BLAST. 
 * runs at approximately the same speed per iteration as gapped BLAST, but in many cases is much more sensitive to weak but biologically relevant sequence similarities.
@@ -134,7 +134,50 @@ included in the multiple alignment.
 > Preliminary studies suggest this line of development
 to be a fruitful one.
 
-# Newer papers
-[BLAST+](https://www.ncbi.nlm.nih.gov/pubmed/20003500?dopt=Citation)
+# BLAST+
+[BLAST+ Paper](https://www.ncbi.nlm.nih.gov/pubmed/20003500?dopt=Citation)
 
 [SRC](ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/)
+
+## Masking
+To avoid low-complexity regions and interspersed repeats.
+
+Query masking mode:
+* *hard masking*: replaces the masked portion
+of the query by X's or N's for all phases of the search. 
+* *soft masking*: makes the masked
+portion of the query unavailable for finding the initial
+word hits, but the masked portion is available for the gapfree
+and gapped extensions once an initial word hit has
+been found.
+
+Masking the database:
+* Masking information
+is stored as a series of intervals.
+* Currently, database masking
+consists of skipping masked portions of the database during
+the scanning phase, but it is still possible to extend
+through masked portions of the database; as such, database
+masking is analogous to soft-masking a query.
+
+New command-line applications have been developed
+using the NCBI C++ toolkit.
+
+transmembrane and coiled-coil regions are not masked by NCBI BLAST tools and therefore will give a spurious, non-homologous hits. You have to detect them and mask them yourself.
+* simpler repetitive sequences are masked in the algorithm.
+
+ A specialized tool, such as WindowMasker
+[19] or RepeatMasker [10], can provide masking information
+for a single-species database when it is created, and it
+becomes unnecessary to mask every query.
+
+Adding masking
+information to a BLAST database is a two step process.
+A file containing masking intervals in either XML or ASN.1
+format is first produced, and then the information is
+added to the BLAST database. 
+
+***how to produce a masked database?***
+
+
+
