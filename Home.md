@@ -55,7 +55,38 @@ among a number of alternative routes.
 
 #### Score matrix architecture
 
+Position-specific protein score matrices draw their power from two sources:
+* amino acids are allowed to occur at various pattern positions.
+* relatively precise definition of the boundaries of important motifs. 
+ * lowers the random noise.
 
+*Challenges*: there are many obstacles to automating well the delineation of a set of motifs from the output of a database search:
+* The query sequence may contain a variety of different domains, and share different subsets of them with different proteins in the database. 
+* defining the proper extent of even a single motif may be challenging.
+
+##### PSI-BLAST design
+
+The PSI-BLAST decides to forgo the potential advantages of derive profiles *locally*:
+* each matrix we construct has length precisely equal to that of the original query sequence.
+
+The PSI-BLAST employs the same gap scores for every iteration.
+* because there is no good theory for deriving gap costs from a multiple alignment.
+
+Given a multiple alignment, the PSI-BLAST assigns smaller weights to closely-related sequences.
+* those closely-related sequences carries little extra information than a single member.
+
+## Use PSI-BLAST
+Once a given database sequence has been used in the
+generation of a position-specific score matrix, low E-values for
+this sequence are virtually guaranteed in future iterations.
+
+E-value <0.01 is good enough.
+* this is the default.
+
+> The actual Synechocystis sp. DNA ligase (77,78) is found by
+PSI-BLAST on the 13th iteration, with an E-value of 0.002.
+
+* so, over 10 iterations??
 
 
 
