@@ -179,5 +179,9 @@ added to the BLAST database.
 
 ***how to produce a masked database?***
 
+* mycoplasma
+* gram-positive bacteria
+* all prokaryotes
+
 
 
