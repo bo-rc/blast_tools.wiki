@@ -177,11 +177,4 @@ A file containing masking intervals in either XML or ASN.1
 format is first produced, and then the information is
 added to the BLAST database. 
 
-***how to produce a masked database?***
-
-* mycoplasma
-* gram-positive bacteria
-* all prokaryotes
-
-
 
